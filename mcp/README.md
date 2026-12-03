@@ -1,22 +1,32 @@
-# SEO360 MCP Server
+# SEO360 MCP Server: Zero-Hallucination & Spend-Protected DataForSEO Client
 
-Import or paste SEO360 JSON preset packs—or supply an exact DataForSEO endpoint with concrete parameters—then edit parameters, check your DataForSEO account balance, and execute API requests with explicit confirmation and USD cost tracking.
+Import or paste SEO360 JSON preset packs—or supply an exact DataForSEO endpoint with concrete parameters—then edit parameters, check your DataForSEO account balance, and execute API requests with explicit confirmation and real-time USD cost tracking.
+
+---
 
 ## Components
 
-1. **SEO360 Chrome Extension (Preset Exporter)**: A third-party Chrome extension for selecting DataForSEO endpoints, configuring parameters visually, inspecting responses, and exporting single or multi-endpoint JSON preset packs (`[{"note", "api", "payload"}]`).
-2. **SEO360 MCP Server (Controlled Execution)**: A local MCP server for AI clients (Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline). It only accepts user-imported/pasted preset packs or tasks where the user explicitly provides both the exact endpoint and concrete parameters, preventing AI-generated endpoints or payloads.
+1. **SEO360 Chrome Extension (No-Code Preset Exporter)**: A visual [Chrome extension](https://github.com/aqrlouhanjoauhan/seo360/tree/main/chrome-extension) for selecting DataForSEO endpoints, configuring parameters without code, inspecting responses, and exporting single or multi-endpoint JSON preset packs (`[{"note", "api", "payload"}]`).
+2. **SEO360 MCP Server (Controlled AI Execution)**: A local Model Context Protocol server for AI clients (Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline). It only accepts user-imported/pasted preset packs or tasks where the user explicitly provides both the exact endpoint and concrete parameters—preventing AI models from guessing API paths or wasting credits.
+
+---
 
 ## Features
 
-* **User-Supplied Input Only**: Requires importing/pasting a valid SEO360 JSON preset pack or explicitly providing an exact DataForSEO v3 endpoint and concrete parameters—the AI cannot invent tasks on its own.
+* **Zero-Hallucination Input Gate**: Requires importing/pasting a valid SEO360 JSON preset pack or explicitly providing an exact DataForSEO v3 endpoint and concrete parameters—the AI cannot fabricate tasks on its own.
 * **Explicit Execution Confirmation**: Never sends a live paid API request unless `user_agreed` is explicitly confirmed.
 * **Account Balance & Spend Tracking**: Check real-time DataForSEO account balance via the free `v3/appendix/user_data` endpoint, and log per-request and cumulative USD costs in memory.
-* **Task & Parameter Editing**: Update parameter values, delete specific parameter keys, remove individual tasks, or clear all loaded tasks.
+* **Task & Parameter Editing**: Update parameter values, delete specific parameter keys, remove individual tasks, or clear all loaded tasks at $0 cost.
+
+---
 
 ## Quick Start
 
-Add the following configuration to your MCP client:
+### 1. Get Free $1 Testing Credit
+Don't have an account yet? Sign up for a [DataForSEO account](https://try.dataforseo.com/seo360) to get **$1 in free testing credit** (no credit card required).
+
+### 2. Configure Your MCP Client
+Add the following configuration to your MCP client (Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline):
 
 ```json
 {
@@ -33,6 +43,10 @@ Add the following configuration to your MCP client:
 }
 ```
 
+> **Local-First Security**: Your `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` remain strictly in your local environment variables. All API calls go directly from your machine to official DataForSEO endpoints with zero middleman servers.
+
+---
+
 ## Available Tools
 
 1. `import_seo360_preset` — Import from file or paste a single/compound SEO360 JSON preset pack (`[{"note", "api", "payload"}]`).
@@ -45,14 +59,19 @@ Add the following configuration to your MCP client:
 8. `get_account_balance` — Query your live DataForSEO account balance, total deposited, and total spent via the free `v3/appendix/user_data` endpoint.
 9. `lookup_seo360_param` — Return the SEO360 Chrome Extension link and direct endpoint/parameter questions to DataForSEO Official AI.
 
+---
+
 ## Workflow
 
-1. **Provide Input**: Either export a JSON preset pack from the SEO360 Chrome Extension (import file or paste JSON) or explicitly specify an exact DataForSEO endpoint and concrete parameters.
+1. **Provide Input**: Either export a JSON preset pack from the [SEO360 Chrome Extension](https://github.com/aqrlouhanjoauhan/seo360/tree/main/chrome-extension) (import file or paste JSON) or explicitly specify an exact DataForSEO endpoint and concrete parameters.
 2. **Adjust Parameters**: Ask the AI to update or remove parameter values on the loaded task without spending credits.
 3. **Confirm & Execute**: Review the parameters, confirm execution, and inspect the returned data along with request cost and account balance.
 
+---
+
 ## Links
 
-* **SEO360 Chrome Extension**: [Chrome Web Store](https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp)
-* **SEO360 MCP Package**: [npm (`seo360-mcp`)](https://www.npmjs.com/package/seo360-mcp)
+* **Main Repository**: [SEO360 GitHub Overview](https://github.com/aqrlouhanjoauhan/seo360)
+* **Chrome Extension**: [Chrome Web Store](https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp) | [Extension Guide](https://github.com/aqrlouhanjoauhan/seo360/tree/main/chrome-extension)
+* **npm Package**: [`seo360-mcp`](https://www.npmjs.com/package/seo360-mcp)
 * **Official DataForSEO AI**: <https://chat.dataforseo.com/>
