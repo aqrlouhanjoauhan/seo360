@@ -10,6 +10,7 @@
   let commonParamsPool = {};
   let activeParamTargetRow = null;
   let activeArrayTargetRow = null;
+  let activeJsonTargetContext = null;
 
   // 尝试解析字符串为 JSON（支持数组/对象，兼容中英文智能引号）
   function tryParseJsonValue(rawStr) {
@@ -34,6 +35,20 @@
         return { success: false, value: rawStr };
       }
     }
+  }
+  
+  // 判断是否为纯一维数组（元素全部为基本类型或 null，不含嵌套对象/数组）
+  function isFlatArray(val) {
+    return (
+      Array.isArray(val) &&
+      val.every(item => item === null || typeof item !== 'object')
+    );
+  }
+
+  // 判断是否为复杂 JSON（对象 {...} 或包含嵌套对象/数组的多维数组）
+  function isComplexJson(val) {
+    if (typeof val !== 'object' || val === null) return false;
+    return !isFlatArray(val);
   }
 
   // 严格转为数组：若已是数组直接用；若能解析为数组则用解析结果；否则不乱解析，整值作为第 1 项
@@ -61,9 +76,10 @@
     return String(item);
   }
 
-  // 多值转单值（string 模式）：仅 1 个元素时取第 1 个值；多个或空数组时保留完整标准数组 JSON
+  // 多值转单值（string 模式）：0 项时直接清空；1 项时取第 1 个值；多项时保留完整标准数组 JSON
   function convertToSingleValue(rawVal) {
     if (Array.isArray(rawVal)) {
+      if (rawVal.length === 0) return '';
       return rawVal.length === 1 ? formatSingleItemForInput(rawVal[0]) : JSON.stringify(rawVal);
     }
     if (rawVal === undefined || rawVal === null) {
@@ -72,6 +88,7 @@
     if (typeof rawVal === 'string') {
       const parsedRes = tryParseJsonValue(rawVal);
       if (parsedRes.success && Array.isArray(parsedRes.value)) {
+        if (parsedRes.value.length === 0) return '';
         return parsedRes.value.length === 1
           ? formatSingleItemForInput(parsedRes.value[0])
           : JSON.stringify(parsedRes.value);
@@ -341,7 +358,17 @@
   }
 
   function renderValueWidget(row, container, type, currentVal = '', currentArray = []) {
+    const toggleLabel = row.querySelector('.array-toggle-label');
+    const toggleCheck = row.querySelector('.array-toggle-check');
+
+    // 控制 List (Multi) 启用或禁用（不再隐藏）
+    const setMultiToggleDisabled = (disabled) => {
+      if (toggleCheck) toggleCheck.disabled = disabled;
+      if (toggleLabel) toggleLabel.classList.toggle('disabled', disabled);
+    };
+
     if (type === 'array') {
+      setMultiToggleDisabled(false);
       container.innerHTML = `
         <button type="button" class="array-trigger-btn">
           <span class="array-preview-txt">${formatArrayPreview(currentArray)}</span>
@@ -374,24 +401,81 @@
         strVal = String(currentVal);
       }
 
-      container.innerHTML = `<input type="text" class="field-val-input" value="${escapeHtml(strVal)}" placeholder="Value">`;
-      const valInput = container.querySelector('.field-val-input');
+      const parsedInit = tryParseJsonValue(strVal);
 
-      valInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          const rows = Array.from(document.querySelectorAll('#params-container .params-row:not(.preset-note-row)'));
-          const idx = rows.indexOf(row);
-          if (idx < rows.length - 1) {
-            const nextInput = rows[idx + 1].querySelector('.field-val-input');
-            if (nextInput && nextInput.type !== 'hidden') nextInput.focus();
-          } else {
-            const newRow = addParamRow('', '', 'Custom parameter', true, 'string');
-            newRow.querySelector('.field-key-input').focus();
+      // 若是纯一维数组且当前行支持 List (Multi)，直接转为多值数组模式
+      if (parsedInit.success && isFlatArray(parsedInit.value) && toggleCheck) {
+        row.dataset.type = 'array';
+        toggleCheck.checked = true;
+        if (toggleLabel) toggleLabel.classList.add('active');
+        renderValueWidget(row, container, 'array', parsedInit.value, parsedInit.value);
+        return;
+      }
+
+      const isJsonVal = parsedInit.success && isComplexJson(parsedInit.value);
+
+      if (isJsonVal) {
+        // JSON 模式下禁用并取消勾选 List (Multi)，保持可见但不可点击
+        if (toggleCheck) toggleCheck.checked = false;
+        if (toggleLabel) toggleLabel.classList.remove('active');
+        setMultiToggleDisabled(true);
+
+        container.innerHTML = `
+          <button type="button" class="array-trigger-btn json-trigger-btn">
+            <span class="array-preview-txt">${escapeHtml(formatJsonPreview(parsedInit.value))}</span>
+            <span class="array-edit-tag">Edit JSON ↗</span>
+          </button>
+          <input type="hidden" class="field-val-input" value='${escapeHtml(JSON.stringify(parsedInit.value))}'>
+        `;
+
+        const jsonBtn = container.querySelector('.json-trigger-btn');
+        const valInput = container.querySelector('.field-val-input');
+        jsonBtn.onclick = () => {
+          const latest = tryParseJsonValue(valInput.value);
+          const objToEdit = latest.success ? latest.value : parsedInit.value;
+          const keyName = row.querySelector('.field-key-input')?.value.trim() || 'JSON';
+          openJsonEditorModal(row, container, keyName, objToEdit);
+        };
+      } else {
+        // 普通文本模式下恢复可点击状态
+        setMultiToggleDisabled(false);
+
+        container.innerHTML = `<input type="text" class="field-val-input" value="${escapeHtml(strVal)}" placeholder="Value">`;
+        const valInput = container.querySelector('.field-val-input');
+
+        // 失焦检测：一维数组自动切多值模式；复杂 JSON 对象/多维数组自动切 JSON 编辑模式
+        valInput.addEventListener('blur', () => {
+          const check = tryParseJsonValue(valInput.value);
+          if (!check.success) return;
+
+          if (isFlatArray(check.value) && toggleCheck) {
+            row.dataset.type = 'array';
+            toggleCheck.checked = true;
+            if (toggleLabel) toggleLabel.classList.add('active');
+            renderValueWidget(row, container, 'array', check.value, check.value);
+            notifyCodeChange();
+          } else if (isComplexJson(check.value)) {
+            renderValueWidget(row, container, 'string', check.value, []);
+            notifyCodeChange();
           }
-        }
-      });
-      valInput.addEventListener('input', notifyCodeChange);
+        });
+
+        valInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const rows = Array.from(document.querySelectorAll('#params-container .params-row:not(.preset-note-row)'));
+            const idx = rows.indexOf(row);
+            if (idx < rows.length - 1) {
+              const nextInput = rows[idx + 1].querySelector('.field-val-input');
+              if (nextInput && nextInput.type !== 'hidden') nextInput.focus();
+            } else {
+              const newRow = addParamRow('', '', 'Custom parameter', true, 'string');
+              newRow.querySelector('.field-key-input').focus();
+            }
+          }
+        });
+        valInput.addEventListener('input', notifyCodeChange);
+      }
     }
   }
 
@@ -404,6 +488,7 @@
     const descTextEl = row.querySelector('.field-desc-text');
 
     function applyCodeVal(rawCodeText) {
+      const valWrap = row.querySelector('.col-val-wrap');
       const valInput = row.querySelector('.field-val-input');
       if (!valInput) return;
       const trimmed = rawCodeText.trim();
@@ -425,7 +510,11 @@
         row.querySelector('.array-preview-txt').textContent = formatArrayPreview(currentArr);
       } else {
         const parsedRes = tryParseJsonValue(trimmed);
-        valInput.value = parsedRes.success ? JSON.stringify(parsedRes.value) : trimmed;
+        if (parsedRes.success && typeof parsedRes.value === 'object' && parsedRes.value !== null) {
+          renderValueWidget(row, valWrap, 'string', parsedRes.value, []);
+        } else {
+          renderValueWidget(row, valWrap, 'string', trimmed, []);
+        }
       }
     }
 
@@ -464,6 +553,17 @@
     if (!Array.isArray(arr) || arr.length === 0) return 'Empty list (0 items)';
     const preview = arr.slice(0, 2).map(x => `"${x}"`).join(', ');
     return `${arr.length} item(s): [${preview}${arr.length > 2 ? ', ...' : ''}]`;
+  }
+
+  function formatJsonPreview(val) {
+    if (Array.isArray(val)) {
+      return `JSON Array (${val.length} item${val.length === 1 ? '' : 's'}): ${JSON.stringify(val)}`;
+    }
+    if (typeof val === 'object' && val !== null) {
+      const keys = Object.keys(val);
+      return `JSON Object (${keys.length} key${keys.length === 1 ? '' : 's'}): ${JSON.stringify(val)}`;
+    }
+    return String(val);
   }
 
   // 数组弹窗编辑器
@@ -549,6 +649,49 @@
     global.closeModal?.('modal-array-editor');
     notifyCodeChange();
     global.triggerToast?.(`Updated list (${items.length} items)`);
+  }
+
+  // 打开 JSON 缩进编辑弹窗
+  function openJsonEditorModal(row, container, keyName, parsedObj) {
+    activeJsonTargetContext = { row, container };
+    document.getElementById('json-editor-title').textContent = `Edit JSON: ${keyName}`;
+    document.getElementById('json-editor-textarea').value = JSON.stringify(parsedObj, null, 2);
+    global.openModal?.('modal-json-editor');
+  }
+
+  // 弹窗内手动格式化并校验
+  function formatJsonModalContent() {
+    const textarea = document.getElementById('json-editor-textarea');
+    const parsed = tryParseJsonValue(textarea.value);
+    if (!parsed.success || typeof parsed.value !== 'object' || parsed.value === null) {
+      global.triggerToast?.('Invalid JSON syntax!');
+      return;
+    }
+    textarea.value = JSON.stringify(parsed.value, null, 2);
+    global.triggerToast?.('JSON formatted');
+  }
+
+  // 保存 JSON 弹窗修改并更新状态按钮
+  function saveJsonModalChanges() {
+    if (!activeJsonTargetContext) return;
+    const { row, container } = activeJsonTargetContext;
+    const textarea = document.getElementById('json-editor-textarea');
+    const trimmed = textarea.value.trim();
+
+    if (!trimmed) {
+      renderValueWidget(row, container, 'string', '', []);
+    } else {
+      const parsed = tryParseJsonValue(trimmed);
+      if (!parsed.success || typeof parsed.value !== 'object' || parsed.value === null) {
+        global.triggerToast?.('Invalid JSON! Please fix syntax before saving.');
+        return;
+      }
+      renderValueWidget(row, container, 'string', parsed.value, []);
+    }
+
+    global.closeModal?.('modal-json-editor');
+    notifyCodeChange();
+    global.triggerToast?.('JSON updated');
   }
 
   // 提取实际 API 参数键值对（排除收藏包元信息 note 行）
@@ -915,6 +1058,8 @@
     exportAllPresets,
     importPresetsFromFiles,
     renderFavoritesList,
-    loadPresetPayloadIntoForm
+    loadPresetPayloadIntoForm,
+    formatJsonModalContent,
+    saveJsonModalChanges
   };
 })(window);

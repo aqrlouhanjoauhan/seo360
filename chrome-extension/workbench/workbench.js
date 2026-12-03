@@ -441,6 +441,12 @@
     document.getElementById('btn-batch-import').onclick = () => global.Seo360Params.handleBatchImportLines();
     document.getElementById('btn-save-array').onclick = () => global.Seo360Params.saveArrayModalChanges();
 
+    // JSON 编辑器弹窗事件
+    document.getElementById('btn-close-json-modal').onclick = () => closeModal('modal-json-editor');
+    document.getElementById('btn-cancel-json').onclick = () => closeModal('modal-json-editor');
+    document.getElementById('btn-format-json').onclick = () => global.Seo360Params.formatJsonModalContent();
+    document.getElementById('btn-save-json').onclick = () => global.Seo360Params.saveJsonModalChanges();
+
     // 代码生成器语言切换与凭据显隐
     document.querySelectorAll('.lang-selector .lang-btn').forEach(btn => {
       btn.onclick = () => {
@@ -560,6 +566,7 @@
           closeModal('modal-save-preset');
           closeModal('modal-param-detail');
           closeModal('modal-array-editor');
+          closeModal('modal-json-editor');
         }
       }
     });
@@ -573,8 +580,8 @@
     };
     window.addEventListener('pagehide', releaseOnUnload);
     window.addEventListener('beforeunload', releaseOnUnload);
-	
-	// 所有文本类输入框失焦时自动去除首尾空白字符（不影响输入过程中的中间空格）
+
+    // 所有文本类输入框失焦时自动去除首尾空白字符（不影响输入过程中的中间空格）
     document.addEventListener(
       'blur',
       (e) => {

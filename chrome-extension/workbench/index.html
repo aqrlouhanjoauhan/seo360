@@ -250,6 +250,33 @@
       </div>
     </div>
   </div>
+  
+  <!-- Modal 6: JSON Editor -->
+  <div id="modal-json-editor" class="modal-layer hidden">
+    <div class="modal-window modal-wide">
+      <div class="modal-head-line">
+        <div>
+          <h3 id="json-editor-title">Edit JSON</h3>
+          <p class="modal-sub" style="margin-bottom:0;">Formatted with 2-space indentation. Click Format to validate &amp; prettify.</p>
+        </div>
+        <button id="btn-close-json-modal" class="close-x">&times;</button>
+      </div>
+
+      <div style="margin: 14px 0;">
+        <textarea id="json-editor-textarea" rows="13" style="width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;line-height:1.65;padding:12px 14px;border:1px solid var(--border-strong);border-radius:6px;outline:none;resize:vertical;background:#f8fafc;color:#0f172a;"></textarea>
+      </div>
+
+      <div class="modal-foot">
+        <div style="display:flex;gap:8px;">
+          <button id="btn-format-json" class="btn btn-outline btn-sm">✨ Format / Validate</button>
+        </div>
+        <div class="foot-btns">
+          <button id="btn-cancel-json" class="btn btn-outline">Cancel</button>
+          <button id="btn-save-json" class="btn btn-solid">Save JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast-box"></div>
 
