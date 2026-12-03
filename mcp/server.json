@@ -7,12 +7,12 @@
     "source": "github",
     "subfolder": "mcp"
   },
-  "version": "1.0.14",
+  "version": "1.0.15",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "seo360-mcp",
-      "version": "1.0.13",
+      "version": "1.0.15",
       "transport": {
         "type": "stdio"
       },
