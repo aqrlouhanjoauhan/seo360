@@ -1,6 +1,6 @@
 # SEO360 MCP Server: Zero-Hallucination & Spend-Protected DataForSEO Client
 
-Import or paste SEO360 JSON preset packs—or supply an exact DataForSEO endpoint with concrete parameters—then edit parameters, check your DataForSEO account balance, and execute API requests with explicit confirmation and real-time USD cost tracking.
+Import or paste SEO360 JSON preset packs—or supply an exact DataForSEO endpoint with concrete parameters—then let AI edit parameters, check your DataForSEO account balance, and execute API requests with explicit confirmation and real-time USD cost tracking.
 
 ---
 
