@@ -6,10 +6,10 @@
   <title>SEO360 — Free Visual DataForSEO Lightweight API Test Tool</title>
   <meta name="description" content="Free visual console & universal API tester for DataForSEO. Debug endpoints, inspect JSON trees, export raw SEO query data & generate code without monthly fees.">
   <meta name="google-site-verification" content="hhfNWwv3vHN8Wuo2nIa4goAz-KsXEpvYdK_1b4RcwQA" />
-  
+
   <!-- Native SVG Favicon -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090a0f'/%3E%3Crect width='30' height='30' x='1' y='1' rx='7' fill='none' stroke='%2310b981' stroke-opacity='0.3'/%3E%3Ccircle cx='13.5' cy='13.5' r='5.5' fill='none' stroke='%2310b981' stroke-width='2.2'/%3E%3Cpath d='M17.5 17.5L23 23' stroke='%2310b981' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M11 13.5h5M13.5 11v5' stroke='%2310b981' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
-  
+
   <style>
     :root {
       --bg: #090a0f;
@@ -207,54 +207,6 @@
       font-size: 1.05rem;
       color: var(--text-muted);
       line-height: 1.65;
-    }
-
-    /* Official Template Spotlight Banner */
-    .official-spotlight {
-      margin-bottom: 22px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(16, 185, 129, 0.12) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .official-spotlight-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .official-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--accent-blue);
-      font-size: 0.75rem;
-      font-weight: 700;
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      flex-shrink: 0;
-    }
-
-    .official-spotlight-copy h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 2px;
-    }
-
-    .official-spotlight-copy p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.45;
     }
 
     /* Flagship Extension Showcase */
@@ -578,8 +530,6 @@
     @media (max-width: 768px) {
       .hero { padding-top: 105px; }
       .nav-links a.nav-item { display: none; }
-      .official-spotlight { flex-direction: column; align-items: flex-start; }
-      .official-spotlight .btn { width: 100%; }
       .tool-item { flex-direction: column; align-items: flex-start; }
       .tool-actions { width: 100%; }
       .tool-actions .btn { width: 100%; text-align: center; }
@@ -590,101 +540,101 @@
 </head>
 <body>
 
-  <div class="glow-overlay"></div>
+<div class="glow-overlay"></div>
 
-  <!-- Navigation -->
-  <header>
-    <div class="container nav-inner">
-      <a href="/" class="brand">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M8 10.5H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M10.5 8V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+<!-- Navigation -->
+<header>
+  <div class="container nav-inner">
+    <a href="/" class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 10.5H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M10.5 8V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>SEO360</span>
+    </a>
+    <div class="nav-links">
+      <a href="#extension" class="nav-item">Extension</a>
+      <a href="#mcp" class="nav-item">MCP</a>
+      <a href="#why-raw-data" class="nav-item">Why DataForSEO?</a>
+      <a href="#how-it-works" class="nav-item">How It Works</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<main>
+  <div class="container hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Free &amp; Open Source • Bring Your Own Key
+    </div>
+
+    <h1>
+      No-Code DataForSEO API Tester.<br>
+      <span>Test endpoints right in your browser.</span>
+    </h1>
+
+    <p>
+      Stop writing curl scripts just to see what an API returns. Enter your parameters, inspect real JSON trees, export raw SEO query data, or grab copy-paste code snippets in one click.
+    </p>
+  </div>
+
+  <!-- SEO360 Extension Showcase -->
+  <div id="extension" class="container tools-section">
+    <!-- SEO360 Card -->
+    <div class="tool-item featured" id="tool-seo360">
+      <div class="tool-left">
+        <img src="https://lh3.googleusercontent.com/GHIpRJ2xMxJ3SssvChRks2Kd-vTMbR0xKupoV823dclCtB15cHVnRBPniknz9MZ3N4elSOc-8YVSsZGhOGaYzLlU=s120" alt="SEO360 Extension Icon" class="tool-icon-img" width="52" height="52" loading="lazy">
+        <div class="tool-info">
+          <h3>
+            <a href="https://chromewebstore.google.com/detail/mpphhakiifalmlkphalklimjfkhkpbmp" target="_blank" rel="noopener">
+              SEO360: DataForSEO Free No-Code API Test Tool
+            </a>
+            <span class="badge-status flagship">Chrome Extension</span>
+          </h3>
+          <p>Visual testing workbench for DataForSEO. Test live Google SERPs, search volume, competitor keywords, or any custom API endpoint. View response JSON trees, render nested tables, import and export custom presets, export raw SEO query data, and generate runnable code (Python, Node.js, cURL).</p>
+        </div>
+      </div>
+      <div class="tool-actions">
+        <a href="https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
           </svg>
-        </div>
-        <span>SEO360</span>
-      </a>
-      <div class="nav-links">
-        <a href="#extension" class="nav-item">Extension</a>
-        <a href="#mcp" class="nav-item">MCP</a>
-        <a href="#why-raw-data" class="nav-item">Why DataForSEO?</a>
-        <a href="#how-it-works" class="nav-item">How It Works</a>
+          Add to Chrome
+        </a>
       </div>
     </div>
-  </header>
+  </div>
 
-  <!-- Hero Section -->
-  <main>
-    <div class="container hero">
-      <div class="badge">
-        <span class="badge-dot"></span>
-        Free &amp; Open Source • Bring Your Own Key
+  <!-- Compact MCP Section -->
+  <div id="mcp" class="container mcp-section">
+    <div class="mcp-box">
+      <div class="mcp-header">
+        <div class="mcp-title-wrap">
+          <h2>
+            <a href="https://www.npmjs.com/package/seo360-mcp" target="_blank" rel="noopener noreferrer">
+              SEO360 MCP Server
+            </a>
+          </h2>
+          <span class="badge-status">AI / MCP</span>
+        </div>
+        <a href="https://www.npmjs.com/package/seo360-mcp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          View on npm ↗
+        </a>
       </div>
-
-      <h1>
-        No-Code DataForSEO API Tester.<br>
-        <span>Test endpoints right in your browser.</span>
-      </h1>
-
-      <p>
-        Stop writing curl scripts just to see what an API returns. Enter your parameters, inspect real JSON trees, export raw SEO query data, or grab copy-paste code snippets in one click.
+      <p class="mcp-desc">
+        Import presets exported from the SEO360 extension and let AI clients (Claude Desktop, Cursor, Cherry Studio, etc.) modify parameters for accurate, hallucination-free API requests with real-time request spend tracking.
       </p>
-    </div>
-
-    <!-- SEO360 Extension Showcase -->
-    <div id="extension" class="container tools-section">
-      <!-- SEO360 Card -->
-      <div class="tool-item featured" id="tool-seo360">
-        <div class="tool-left">
-          <img src="https://lh3.googleusercontent.com/GHIpRJ2xMxJ3SssvChRks2Kd-vTMbR0xKupoV823dclCtB15cHVnRBPniknz9MZ3N4elSOc-8YVSsZGhOGaYzLlU=s120" alt="SEO360 Extension Icon" class="tool-icon-img" width="52" height="52" loading="lazy">
-          <div class="tool-info">
-            <h3>
-              <a href="https://chromewebstore.google.com/detail/mpphhakiifalmlkphalklimjfkhkpbmp" target="_blank" rel="noopener">
-                SEO360: DataForSEO Free No-Code API Test Tool
-              </a>
-              <span class="badge-status flagship">Chrome Extension</span>
-            </h3>
-            <p>Visual testing workbench for DataForSEO. Officially featured on the DataForSEO Template Gallery. Test live Google SERPs, search volume, competitor keywords, or any custom API endpoint. View response JSON trees, render nested tables, export raw SEO query data, and generate runnable code (Python, Node.js, cURL).</p>
-          </div>
-        </div>
-        <div class="tool-actions">
-          <a href="https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp" 
-             target="_blank" 
-             rel="noopener" 
-             class="btn btn-primary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
-            Add to Chrome
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Compact MCP Section -->
-    <div id="mcp" class="container mcp-section">
-      <div class="mcp-box">
-        <div class="mcp-header">
-          <div class="mcp-title-wrap">
-            <h2>
-              <a href="https://www.npmjs.com/package/seo360-mcp" target="_blank" rel="noopener noreferrer">
-                SEO360 MCP Server
-              </a>
-            </h2>
-            <span class="badge-status">AI / MCP</span>
-          </div>
-          <a href="https://www.npmjs.com/package/seo360-mcp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            View on npm ↗
-          </a>
-        </div>
-        <p class="mcp-desc">
-          Import an SEO360 extension preset pack and let AI clients (Claude Desktop, Cursor, Cherry Studio, etc.) modify or add custom parameters while preventing hallucination.
-        </p>
-        <pre class="mcp-code"><code>{
+      <pre class="mcp-code"><code>{
   "mcpServers": {
     "seo360-mcp": {
       "command": "npx",
@@ -696,175 +646,170 @@
     }
   }
 }</code></pre>
+    </div>
+  </div>
+
+  <!-- DataForSEO Authority Section -->
+  <div id="why-raw-data" class="container authority-section">
+    <div class="section-title">
+      <h2>Why Use Raw Provider Data?</h2>
+      <p>Direct data from the source, without expensive SaaS wrappers or monthly markups.</p>
+    </div>
+
+    <div class="authority-grid">
+      <div class="authority-card">
+        <span class="icon-tag">💰</span>
+        <h4>Pay Per Request, Not Per Month</h4>
+        <p>Traditional SEO platforms charge $100–$400 every month whether you use them or not. With DataForSEO APIs, you only pay for the exact searches you run (fractions of a cent per request).</p>
+      </div>
+
+      <div class="authority-card">
+        <span class="icon-tag">⚡</span>
+        <h4>Live Google Data</h4>
+        <p>Get real-time SERP rankings, accurate search volumes, and current CPC figures straight from search engine results, instead of outdated cached databases.</p>
+      </div>
+
+      <div class="authority-card">
+        <span class="icon-tag">🧩</span>
+        <h4>No Code Required</h4>
+        <p>You don't need to write Python scripts, configure Postman, or parse raw command-line curl responses. The extension handles formatting and displays data in plain view.</p>
       </div>
     </div>
 
-    <!-- DataForSEO Authority Section -->
-    <div id="why-raw-data" class="container authority-section">
-      <div class="section-title">
-        <h2>Why Use Raw Provider Data?</h2>
-        <p>Direct data from the source, without expensive SaaS wrappers or monthly markups.</p>
+    <!-- Referral Link Banner -->
+    <div class="authority-banner">
+      <div class="authority-banner-text">
+        <h3>Need a DataForSEO API Key?</h3>
+        <p>Sign up directly with DataForSEO to get your API login credentials and free test credits.</p>
       </div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary dataforseo-ref-link" id="btn-dataforseo-cta">
+        Get DataForSEO API Key ↗
+      </a>
+    </div>
+  </div>
 
-      <div class="authority-grid">
-        <div class="authority-card">
-          <span class="icon-tag">💰</span>
-          <h4>Pay Per Request, Not Per Month</h4>
-          <p>Traditional SEO platforms charge $100–$400 every month whether you use them or not. With DataForSEO APIs, you only pay for the exact searches you run (fractions of a cent per request).</p>
-        </div>
-
-        <div class="authority-card">
-          <span class="icon-tag">⚡</span>
-          <h4>Live Google Data</h4>
-          <p>Get real-time SERP rankings, accurate search volumes, and current CPC figures straight from search engine results, instead of outdated cached databases.</p>
-        </div>
-
-        <div class="authority-card">
-          <span class="icon-tag">🧩</span>
-          <h4>No Code Required</h4>
-          <p>You don't need to write Python scripts, configure Postman, or parse raw command-line curl responses. The extension handles formatting and displays data in plain view.</p>
-        </div>
-      </div>
-
-      <!-- Referral Link Banner -->
-      <div class="authority-banner">
-        <div class="authority-banner-text">
-          <h3>Need a DataForSEO API Key?</h3>
-          <p>Sign up directly with DataForSEO to get your API login credentials and free test credits.</p>
-        </div>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary dataforseo-ref-link" id="btn-dataforseo-cta">
-          Get DataForSEO API Key ↗
-        </a>
-      </div>
+  <!-- How It Works / Security Standards -->
+  <div id="how-it-works" class="container principles-section">
+    <div class="section-title">
+      <h2>How It Works</h2>
+      <p>Simple, private, and runs entirely in your own browser.</p>
     </div>
 
-    <!-- How It Works / Security Standards -->
-    <div id="how-it-works" class="container principles-section">
-      <div class="section-title">
-        <h2>How It Works</h2>
-        <p>Simple, private, and runs entirely in your own browser.</p>
+    <div class="grid-3">
+      <div class="principle-card">
+        <h4>No Account Needed</h4>
+        <p>There is no sign-up or registration for this extension. Just install it, enter your DataForSEO credentials, and start testing.</p>
       </div>
 
-      <div class="grid-3">
-        <div class="principle-card">
-          <h4>No Account Needed</h4>
-          <p>There is no sign-up or registration for this extension. Just install it, enter your DataForSEO credentials, and start testing.</p>
-        </div>
+      <div class="principle-card">
+        <h4>Direct Browser Requests</h4>
+        <p>Your API key never touches any middleman server. Requests go directly from your Chrome browser to DataForSEO using official HTTPS Basic Auth.</p>
+      </div>
 
-        <div class="principle-card">
-          <h4>Direct Browser Requests</h4>
-          <p>Your API key never touches any middleman server. Requests go directly from your Chrome browser to DataForSEO using official HTTPS Basic Auth.</p>
-        </div>
-
-        <div class="principle-card">
-          <h4>Export &amp; Share</h4>
-          <p>Export raw SEO query data or save common queries as Presets. You can import and export your presets to collaborate with team members seamlessly.</p>
-        </div>
+      <div class="principle-card">
+        <h4>Export &amp; Share</h4>
+        <p>Export raw SEO query data or save common queries as Presets. Import and export your presets to share workflows or load them directly into SEO360 MCP.</p>
       </div>
     </div>
-  </main>
+  </div>
+</main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-inner">
-      <div>&copy; <span id="currentYear"></span> SEO360. All rights reserved.</div>
-      <div class="footer-links">
-        <a href="https://github.com/aqrlouhanjoauhan/seo360" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/privacy.html">Privacy Policy</a>
-      </div>
+<!-- Footer -->
+<footer>
+  <div class="container footer-inner">
+    <div>&copy; <span id="currentYear"></span> SEO360. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="https://github.com/aqrlouhanjoauhan/seo360" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/privacy.html">Privacy Policy</a>
     </div>
-    <div class="container">
-      <div class="footer-disclaimer">
-        Disclaimer: SEO360 is an independent development utility and is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Google LLC or DataForSEO.
-      </div>
+  </div>
+  <div class="container">
+    <div class="footer-disclaimer">
+      Disclaimer: SEO360 is an independent development utility and is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Google LLC or DataForSEO.
     </div>
-  </footer>
+  </div>
+</footer>
 
-  <script>
-    // 1. 动态生成年份
-    function initDynamicYear() {
-      const yearEl = document.getElementById('currentYear');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
+<script>
+  function initDynamicYear() {
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
     }
+  }
 
-    // 2. 动态注入推广链接与社区链接
-    let cachedAffiliateUrl = '';
+  let cachedAffiliateUrl = '';
 
-    async function initDataForSeoBaseConfig() {
-      const BASE_JSON_URL = `./dataforseo/base.json?_t=${Date.now()}`;
-      try {
-        const res = await fetch(BASE_JSON_URL, {
-          cache: 'no-cache',
-          headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' }
+  async function initDataForSeoBaseConfig() {
+    const BASE_JSON_URL = `./dataforseo/base.json?_t=${Date.now()}`;
+    try {
+      const res = await fetch(BASE_JSON_URL, {
+        cache: 'no-cache',
+        headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' }
+      });
+      if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+      const data = await res.json();
+
+      cachedAffiliateUrl = data.affiliate_url || data.affiliate_link || '';
+      if (cachedAffiliateUrl) {
+        const links = document.querySelectorAll('.dataforseo-ref-link');
+        links.forEach(link => {
+          link.href = cachedAffiliateUrl;
         });
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-        const data = await res.json();
+      }
 
-        // 注入返利推广链接
-        cachedAffiliateUrl = data.affiliate_url || data.affiliate_link || '';
-        if (cachedAffiliateUrl) {
-          const links = document.querySelectorAll('.dataforseo-ref-link');
-          links.forEach(link => {
-            link.href = cachedAffiliateUrl;
+      if (Array.isArray(data.community_links) && data.community_links.length > 0) {
+        const footerLinks = document.querySelector('.footer-links');
+        if (footerLinks) {
+          const fragment = document.createDocumentFragment();
+          data.community_links.forEach(item => {
+            const a = document.createElement('a');
+            a.href = item.url;
+            a.textContent = item.name;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            fragment.appendChild(a);
           });
-        }
-
-        // 动态读取并插入社区外链
-        if (Array.isArray(data.community_links) && data.community_links.length > 0) {
-          const footerLinks = document.querySelector('.footer-links');
-          if (footerLinks) {
-            const fragment = document.createDocumentFragment();
-            data.community_links.forEach(item => {
-              const a = document.createElement('a');
-              a.href = item.url;
-              a.textContent = item.name;
-              a.target = '_blank';
-              a.rel = 'noopener noreferrer';
-              fragment.appendChild(a);
-            });
-            const githubLink = footerLinks.querySelector('a[href*="github.com"]');
-            if (githubLink && githubLink.nextSibling) {
-              footerLinks.insertBefore(fragment, githubLink.nextSibling);
-            } else {
-              footerLinks.appendChild(fragment);
-            }
+          const githubLink = footerLinks.querySelector('a[href*="github.com"]');
+          if (githubLink && githubLink.nextSibling) {
+            footerLinks.insertBefore(fragment, githubLink.nextSibling);
+          } else {
+            footerLinks.appendChild(fragment);
           }
         }
-      } catch (err) {
-        console.error('[SEO360] Failed to load base.json:', err);
+      }
+    } catch (err) {
+      console.error('[SEO360] Failed to load base.json:', err);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('.dataforseo-ref-link');
+    if (target) {
+      const currentHref = target.getAttribute('href');
+      if (!cachedAffiliateUrl || currentHref === '#' || currentHref === '') {
+        e.preventDefault();
+        fetch(`./dataforseo/base.json?_t=${Date.now()}`)
+                .then(res => res.json())
+                .then(data => {
+                  const url = data.affiliate_url || data.affiliate_link || '';
+                  if (url) {
+                    target.href = url;
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                  }
+                })
+                .catch(err => {
+                  console.error('Failed to open affiliate link dynamically:', err);
+                });
       }
     }
+  });
 
-    // 点击返利链接的即时兜底
-    document.addEventListener('click', (e) => {
-      const target = e.target.closest('.dataforseo-ref-link');
-      if (target) {
-        const currentHref = target.getAttribute('href');
-        if (!cachedAffiliateUrl || currentHref === '#' || currentHref === '') {
-          e.preventDefault();
-          fetch(`./dataforseo/base.json?_t=${Date.now()}`)
-            .then(res => res.json())
-            .then(data => {
-              const url = data.affiliate_url || data.affiliate_link || '';
-              if (url) {
-                target.href = url;
-                window.open(url, '_blank', 'noopener,noreferrer');
-              }
-            })
-            .catch(err => {
-              console.error('Failed to open affiliate link dynamically:', err);
-            });
-        }
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      initDynamicYear();
-      initDataForSeoBaseConfig();
-    });
-  </script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initDynamicYear();
+    initDataForSeoBaseConfig();
+  });
+</script>
 
 </body>
 </html>
