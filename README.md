@@ -11,6 +11,29 @@ An open-source toolkit for working with DataForSEO APIs without writing boilerpl
 
 ---
 
+## Quick MCP Setup
+
+Add `seo360-mcp` to Cline, Claude Desktop, Cursor, or any MCP-compatible client:
+
+```json
+{
+  "mcpServers": {
+    "seo360": {
+      "command": "npx",
+      "args": ["-y", "seo360-mcp"],
+      "env": {
+        "DATAFORSEO_LOGIN": "your_dataforseo_login",
+        "DATAFORSEO_PASSWORD": "your_dataforseo_api_password"
+      }
+    }
+  }
+}
+```
+
+For full tool reference and workflow examples, see [`mcp/README.md`](./mcp/README.md).
+
+---
+
 ## Repository Structure
 
 - [`/chrome-extension`](./chrome-extension) — **SEO360 Chrome Extension**: Interactive visual console for DataForSEO APIs featuring dynamic parameter builders, data table & expandable tree inspectors, 1-click CSV/JSON export & copy, code snippet generation, and preset management. See [`chrome-extension/README.md`](./chrome-extension/README.md) for installation and full guide.
