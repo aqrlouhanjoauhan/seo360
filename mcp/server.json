@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.aqrlouhanjoauhan/seo360-mcp",
-  "description": "Import JSON presets, edit params via AI, and run exact DataForSEO API calls with zero hallucination.",
+  "description": "Zero-hallucination DataForSEO v3 MCP server: run imported presets or exact v3 endpoints with explicit confirmation & USD spend tracking.",
   "repository": {
     "url": "https://github.com/aqrlouhanjoauhan/seo360",
     "source": "github",

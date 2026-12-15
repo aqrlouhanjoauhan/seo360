@@ -1,7 +1,7 @@
 {
   "name": "seo360-mcp",
   "version": "1.0.15",
-  "description": "SEO360 MCP: Import extension presets, customize parameters, and call DataForSEO APIs with zero hallucination.",
+  "description": "Zero-hallucination & spend-protected DataForSEO v3 MCP server: import SEO360 JSON preset packs or pass exact v3 endpoints and parameters, with explicit execution confirmation and real-time USD cost tracking.",
   "mcpName": "io.github.aqrlouhanjoauhan/seo360-mcp",
   "repository": {
     "type": "git",
@@ -22,11 +22,14 @@
     "mcp",
     "model-context-protocol",
     "dataforseo",
+    "dataforseo-v3",
     "seo",
     "seo360",
     "claude",
     "cursor",
-    "cherry-studio"
+    "cherry-studio",
+    "windsurf",
+    "cline"
   ],
   "license": "MIT",
   "dependencies": {

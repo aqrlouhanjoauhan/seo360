@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SEO360 — Free Visual DataForSEO API Tester & MCP Server</title>
-  <meta name="description" content="Free visual DataForSEO API tester extension & zero-hallucination MCP server. Debug endpoints in Chrome, export presets, track real-time spend with no monthly fees.">
+  <meta name="description" content="Free visual DataForSEO API tester extension & zero-hallucination MCP server. Debug endpoints in Chrome, export presets or pass exact v3 endpoints, and track real-time spend with explicit confirmation.">
   <meta name="google-site-verification" content="hhfNWwv3vHN8Wuo2nIa4goAz-KsXEpvYdK_1b4RcwQA" />
 
   <!-- Native SVG Favicon -->
@@ -349,11 +349,36 @@
       color: var(--accent);
     }
 
+    .mcp-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .mcp-desc {
       color: var(--text-muted);
       font-size: 0.9rem;
+      margin-bottom: 14px;
+      max-width: 780px;
+      line-height: 1.6;
+    }
+
+    .mcp-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 16px;
-      max-width: 720px;
+    }
+
+    .mcp-pill {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
     }
 
     .mcp-code {
@@ -533,6 +558,8 @@
       .tool-item { flex-direction: column; align-items: flex-start; }
       .tool-actions { width: 100%; }
       .tool-actions .btn { width: 100%; text-align: center; }
+      .mcp-actions { width: 100%; }
+      .mcp-actions .btn { flex: 1; }
       .authority-banner { flex-direction: column; align-items: flex-start; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
@@ -579,7 +606,7 @@
     </h1>
 
     <p>
-      Stop writing curl scripts or fighting AI hallucinations. Test DataForSEO endpoints visually in Chrome, turn raw responses into clean data, or export customizable presets for MCP so AI executes exact requests on your terms.
+      Stop writing curl scripts or fighting AI hallucinations. Test DataForSEO endpoints visually in Chrome, turn raw responses into clean data, or run exact v3 requests in MCP via exported JSON presets or explicit parameters—with spend confirmation on every call.
     </p>
   </div>
 
@@ -596,7 +623,7 @@
             </a>
             <span class="badge-status flagship">Chrome Extension</span>
           </h3>
-          <p>Visual testing workbench for DataForSEO. Configure live Google SERP, search volume, and competitor keyword endpoints visually, and import or export reusable parameter presets. Once the raw SEO JSON response arrives, inspect it as a collapsible tree, copy the data, or export the results directly to CSV.</p>
+          <p>Visual testing workbench for DataForSEO. Configure live Google SERP, search volume, and competitor keyword endpoints visually, and import or export reusable JSON preset packs. Once the raw SEO JSON response arrives, inspect it as a collapsible tree, copy the data, or export the results directly to CSV.</p>
         </div>
       </div>
       <div class="tool-actions">
@@ -627,13 +654,23 @@
           </h2>
           <span class="badge-status">AI / MCP</span>
         </div>
-        <a href="https://www.npmjs.com/package/seo360-mcp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          View on npm ↗
-        </a>
+        <div class="mcp-actions">
+          <a href="https://github.com/aqrlouhanjoauhan/seo360" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            GitHub ↗
+          </a>
+          <a href="https://www.npmjs.com/package/seo360-mcp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            View on npm ↗
+          </a>
+        </div>
       </div>
       <p class="mcp-desc">
-        Import presets exported from the SEO360 extension and let AI clients (Claude Desktop, Cursor, Cherry Studio, etc.) modify parameters for accurate, hallucination-free API requests with real-time request spend tracking.
+        Zero-hallucination &amp; spend-protected DataForSEO MCP client for Claude Desktop, Cursor, Cherry Studio, Windsurf, and Cline. Import or paste JSON preset packs from the SEO360 extension—or explicitly provide an exact DataForSEO v3 endpoint and concrete parameters—so AI cannot fabricate API paths or guess parameters. Every paid call requires explicit confirmation with real-time USD cost and account balance tracking.
       </p>
+      <div class="mcp-highlights">
+        <span class="mcp-pill">Preset Packs or Exact v3 Endpoint</span>
+        <span class="mcp-pill">Explicit Execution Confirmation</span>
+        <span class="mcp-pill">Real-Time USD Cost &amp; Balance</span>
+      </div>
       <pre class="mcp-code"><code>{
   "mcpServers": {
     "seo360-mcp": {
@@ -680,7 +717,7 @@
     <div class="authority-banner">
       <div class="authority-banner-text">
         <h3>Need a DataForSEO API Key?</h3>
-        <p>Sign up directly with DataForSEO to get your API login credentials and free test credits.</p>
+        <p>Sign up directly with DataForSEO to get your API login credentials and free $1 testing credit.</p>
       </div>
       <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary dataforseo-ref-link" id="btn-dataforseo-cta">
         Get DataForSEO API Key ↗
@@ -692,23 +729,23 @@
   <div id="how-it-works" class="container principles-section">
     <div class="section-title">
       <h2>How It Works</h2>
-      <p>Simple, private, and runs entirely in your own browser.</p>
+      <p>Simple, private, and runs entirely on your own machine.</p>
     </div>
 
     <div class="grid-3">
       <div class="principle-card">
         <h4>No Account Needed</h4>
-        <p>There is no sign-up or registration for this extension. Just install it, enter your DataForSEO credentials, and start testing.</p>
+        <p>There is no sign-up or registration for SEO360. Just install the extension or run the local MCP server with your DataForSEO credentials.</p>
       </div>
 
       <div class="principle-card">
-        <h4>Direct Browser Requests</h4>
-        <p>Your API key never touches any middleman server. Requests go directly from your Chrome browser to DataForSEO using official HTTPS Basic Auth.</p>
+        <h4>Local-First Direct Requests</h4>
+        <p>Your API credentials never touch any middleman server. Requests go directly from your Chrome browser or local machine to DataForSEO using official HTTPS Basic Auth.</p>
       </div>
 
       <div class="principle-card">
-        <h4>Export &amp; Share</h4>
-        <p>Export raw SEO query data or save common queries as Presets. Import and export your presets to share workflows or load them directly into SEO360 MCP.</p>
+        <h4>Controlled AI Execution</h4>
+        <p>Export reusable JSON presets from Chrome into SEO360 MCP—or pass exact DataForSEO v3 endpoints and parameters directly—so AI only edits values and asks confirmation before spending credits.</p>
       </div>
     </div>
   </div>

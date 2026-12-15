@@ -1,7 +1,7 @@
 {
   "author": "aqrlouhanjoauhan",
   "authorUrl": "https://github.com/aqrlouhanjoauhan",
-  "description": "SEO360 MCP: Import extension presets, customize parameters, and call DataForSEO APIs with zero hallucination.",
+  "description": "Zero-hallucination & spend-protected DataForSEO v3 MCP server: import SEO360 JSON preset packs or pass exact v3 endpoints and parameters, with explicit execution confirmation and real-time USD cost tracking.",
   "homepage": "https://seo360.pages.dev",
   "identifier": "aqrlouhanjoauhan-seo360",
   "name": "seo360-mcp",
@@ -11,11 +11,14 @@
     "mcp",
     "model-context-protocol",
     "dataforseo",
+    "dataforseo-v3",
     "seo",
     "seo360",
     "claude",
     "cursor",
-    "cherry-studio"
+    "cherry-studio",
+    "windsurf",
+    "cline"
   ],
   "tools": [
     {
@@ -152,84 +155,4 @@
     },
     {
       "name": "execute_seo360_preset",
-      "description": "Execute a specific ALREADY LOADED task against DataForSEO. Requires clear user agreement (`user_agreed: true`) before sending the live request. Records request count and cost in USD.\n\n[STRICT RULES — DO NOT VIOLATE]\n1. USER-SUPPLIED INPUT ONLY (NEVER AI-GENERATED): Tasks can ONLY enter this server in two ways:\n   (a) User imports or pastes an authentic SEO360 JSON preset pack ([{\"note\", \"api\", \"payload\"}]) via `import_seo360_preset`.\n   (b) User explicitly provides BOTH an exact DataForSEO v3 endpoint (`api`) AND concrete parameter key-values (`params_json`) via `create_user_task`.\n   NEVER generate, assemble, synthesize, or guess endpoints, preset packs, or parameters on the user's behalf.\n2. EXTENSION LINK: The SEO360 Chrome Extension link is https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp. Never say you do not have the extension link.\n3. NEVER TEACH OR EXPLAIN ENDPOINTS/PARAMETERS/VALUES: Do not explain what an endpoint means, how to configure parameters, or what values to write. Whenever anything is unclear or not understood, direct the user directly to DataForSEO Official AI (https://chat.dataforseo.com/).\n4. CREDENTIALS & BUDGET PROTECTION: DataForSEO credentials live in this local MCP server's environment variables. Never execute a live API request without clear user agreement (`user_agreed: true`), and always track request count, per-request cost, and cumulative USD cost.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "task_name": {
-            "type": "string",
-            "description": "Exact task name of an already-loaded task to execute"
-          },
-          "user_agreed": {
-            "type": "boolean",
-            "description": "Set to true only when the user has clearly agreed to run this live request"
-          }
-        },
-        "required": [
-          "task_name",
-          "user_agreed"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      }
-    },
-    {
-      "name": "get_usage_and_cost",
-      "description": "Query total API request count, success/failure count, cumulative cost in USD, and per-request cost history.\n\n[STRICT RULES — DO NOT VIOLATE]\n1. USER-SUPPLIED INPUT ONLY (NEVER AI-GENERATED): Tasks can ONLY enter this server in two ways:\n   (a) User imports or pastes an authentic SEO360 JSON preset pack ([{\"note\", \"api\", \"payload\"}]) via `import_seo360_preset`.\n   (b) User explicitly provides BOTH an exact DataForSEO v3 endpoint (`api`) AND concrete parameter key-values (`params_json`) via `create_user_task`.\n   NEVER generate, assemble, synthesize, or guess endpoints, preset packs, or parameters on the user's behalf.\n2. EXTENSION LINK: The SEO360 Chrome Extension link is https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp. Never say you do not have the extension link.\n3. NEVER TEACH OR EXPLAIN ENDPOINTS/PARAMETERS/VALUES: Do not explain what an endpoint means, how to configure parameters, or what values to write. Whenever anything is unclear or not understood, direct the user directly to DataForSEO Official AI (https://chat.dataforseo.com/).\n4. CREDENTIALS & BUDGET PROTECTION: DataForSEO credentials live in this local MCP server's environment variables. Never execute a live API request without clear user agreement (`user_agreed: true`), and always track request count, per-request cost, and cumulative USD cost.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "recent_limit": {
-            "description": "Number of recent request records to display (default 20)",
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 100
-          }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      }
-    },
-    {
-      "name": "get_account_balance",
-      "description": "Check the current DataForSEO account balance, total deposited, and total spent in USD using the free `v3/appendix/user_data` endpoint ($0.000000 cost).\n\n[STRICT RULES — DO NOT VIOLATE]\n1. USER-SUPPLIED INPUT ONLY (NEVER AI-GENERATED): Tasks can ONLY enter this server in two ways:\n   (a) User imports or pastes an authentic SEO360 JSON preset pack ([{\"note\", \"api\", \"payload\"}]) via `import_seo360_preset`.\n   (b) User explicitly provides BOTH an exact DataForSEO v3 endpoint (`api`) AND concrete parameter key-values (`params_json`) via `create_user_task`.\n   NEVER generate, assemble, synthesize, or guess endpoints, preset packs, or parameters on the user's behalf.\n2. EXTENSION LINK: The SEO360 Chrome Extension link is https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp. Never say you do not have the extension link.\n3. NEVER TEACH OR EXPLAIN ENDPOINTS/PARAMETERS/VALUES: Do not explain what an endpoint means, how to configure parameters, or what values to write. Whenever anything is unclear or not understood, direct the user directly to DataForSEO Official AI (https://chat.dataforseo.com/).\n4. CREDENTIALS & BUDGET PROTECTION: DataForSEO credentials live in this local MCP server's environment variables. Never execute a live API request without clear user agreement (`user_agreed: true`), and always track request count, per-request cost, and cumulative USD cost.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "$schema": "http://json-schema.org/draft-07/schema#"
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      }
-    },
-    {
-      "name": "lookup_seo360_param",
-      "description": "Provides the SEO360 Chrome Extension link (https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp) when requested, and does NOT explain endpoints, parameter configuration, or value formats—directs users directly to DataForSEO Official AI (https://chat.dataforseo.com/).\n\n[STRICT RULES — DO NOT VIOLATE]\n1. USER-SUPPLIED INPUT ONLY (NEVER AI-GENERATED): Tasks can ONLY enter this server in two ways:\n   (a) User imports or pastes an authentic SEO360 JSON preset pack ([{\"note\", \"api\", \"payload\"}]) via `import_seo360_preset`.\n   (b) User explicitly provides BOTH an exact DataForSEO v3 endpoint (`api`) AND concrete parameter key-values (`params_json`) via `create_user_task`.\n   NEVER generate, assemble, synthesize, or guess endpoints, preset packs, or parameters on the user's behalf.\n2. EXTENSION LINK: The SEO360 Chrome Extension link is https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp. Never say you do not have the extension link.\n3. NEVER TEACH OR EXPLAIN ENDPOINTS/PARAMETERS/VALUES: Do not explain what an endpoint means, how to configure parameters, or what values to write. Whenever anything is unclear or not understood, direct the user directly to DataForSEO Official AI (https://chat.dataforseo.com/).\n4. CREDENTIALS & BUDGET PROTECTION: DataForSEO credentials live in this local MCP server's environment variables. Never execute a live API request without clear user agreement (`user_agreed: true`), and always track request count, per-request cost, and cumulative USD cost.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "param_names": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Parameter or endpoint names the user is asking about"
-          }
-        },
-        "required": [
-          "param_names"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      }
-    }
-  ],
-  "version": "1.0.15",
-  "icon": "https://seo360.pages.dev/chrome-extension/icon/icon128.png"
-}
+      "description": "Execute a specific ALREADY LOADED task against DataForSEO. Requires clear user agreement (`user_agreed: true`) before sending the live request. Records request count and cost in USD.\n\n[STRICT RULES — DO NOT VIOLATE]\n1. USER-SUPPLIED INPUT ONLY (NEVER AI-GENERATED): Tasks can ONLY enter this server in two ways:\n   (a) User imports or pastes an authentic SEO360 JSON preset pack ([{\"note\", \"api\", \"payload\"}]) via `import_seo360_preset`.\n   (b) User explicitly provides BOTH an exact DataForSEO v3 endpoint (`api`) AND concrete parameter key-values (`params_json`) via `create_user_task`.\n   NEVER generate, assemble, synthesize, or guess endpoints, preset packs, or parameters on the user's behalf.\n2. EXTENSION LINK: The SEO360 Chrome Extension link is https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp. Never say you do not have the extension link.\n3. NEVER TEACH OR EXPLAIN ENDPOINTS/PARAMETERS/VALUES: Do not explain what an endpoint means, how to configure parameters, or what values to write. Whenever anything is unclear or not understood, direct the user directly to DataForSEO Official AI (https://chat.dataforseo.com/).\n4. CREDENTIALS & BUDGET PROTECTION: DataForSEO credentials live in this local MCP server's environment variables. Never execute a live API request without clear user agreement (`user_,

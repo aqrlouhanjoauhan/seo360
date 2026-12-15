@@ -1,6 +1,6 @@
 # SEO360 Chrome Extension: Free No-Code DataForSEO API Workbench
 
-An interactive visual console and universal no-code API workbench built specifically for **DataForSEO**. Configure endpoints via visual forms, inspect nested responses in structured tables or collapsible JSON trees, generate code snippets, and export verified JSON preset packs for [`seo360-mcp`](../mcp)—all without writing a single line of code.
+An interactive visual console and universal no-code API workbench built specifically for **DataForSEO v3 APIs**. Configure built-in or custom endpoints via visual forms, inspect nested responses in structured tables or collapsible JSON trees, generate code snippets, and export verified JSON preset packs for [`seo360-mcp`](../mcp)—all without writing a single line of code.
 
 ---
 
@@ -14,11 +14,11 @@ An interactive visual console and universal no-code API workbench built specific
 
 ## Why Use SEO360 Extension?
 
-- **100% No-Code Request Builder**: Build complex DataForSEO API requests by filling out intuitive visual forms instead of writing curl commands or Python scripts.
+- **100% No-Code Request Builder**: Build complex DataForSEO v3 API requests (across built-in or custom endpoints) by filling out intuitive visual forms instead of writing curl commands or Python scripts.
 - **Pay Wholesale Per Request**: Pay only official pay-as-you-go provider rates (fractions of a cent per search) rather than expensive monthly SaaS subscriptions.
-- **Direct & Local-First Privacy**: Your API credentials stay strictly in your browser's local storage. All requests go directly from your machine to official DataForSEO endpoints with zero middleman servers.
-- **Inspect & Export**: View responses in a collapsible JSON tree, preview nested arrays in structured tables, generate ready-to-use code snippets, and export raw query data.
-- **Zero-Hallucination MCP Bridge**: Export single-endpoint or multi-endpoint JSON preset packs to run safely inside [`seo360-mcp`](../mcp) without letting AI models guess API paths or waste credits.
+- **Direct & Local-First Privacy**: Your API credentials stay strictly in your browser's local storage. All requests go directly from your machine to official DataForSEO v3 endpoints with zero middleman servers.
+- **Inspect & Export**: View responses in a collapsible JSON tree, preview nested arrays in structured tables, generate ready-to-use code snippets, and export structured results as CSV or JSON.
+- **Zero-Hallucination MCP Bridge**: Export single-endpoint or multi-endpoint JSON preset packs (`[{"note", "api", "payload"}]`) to run safely inside [`seo360-mcp`](../mcp) without letting AI models guess API paths or waste credits.
 
 ---
 
@@ -35,7 +35,7 @@ An interactive visual console and universal no-code API workbench built specific
 ### Option 1: Install from Chrome Web Store (Recommended)
 1. Install **SEO360** from the [Chrome Web Store](https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp) and pin it to your browser toolbar.
 2. Open the extension and paste your DataForSEO **Login** and **API Password/Token** into the credentials window.
-3. Select an endpoint (or enter a custom API path), adjust your target keyword/location parameters, and click **Send Request**.
+3. Select a DataForSEO v3 endpoint (or enter a custom v3 API path), adjust your target keyword/location parameters, and click **Send Request**.
 
 ### Option 2: Load Unpacked from Source (For Code Audit & Local Dev)
 1. Clone or download this repository (`https://github.com/aqrlouhanjoauhan/seo360.git`).
@@ -57,4 +57,4 @@ Have an endpoint request or found a bug? Feel free to open a [GitHub Issue](http
 
 ---
 
-*Disclaimer: SEO360 is an independent open-source project and is not affiliated with, endorsed by, or sponsored by DataForSEO or Google LLC.*
+*Disclaimer: SEO360 is an independent open-source project and is not affiliated, endorsed by, or sponsored by DataForSEO or Google LLC.*
