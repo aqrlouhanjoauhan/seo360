@@ -6,8 +6,8 @@ An open-source toolkit for working with DataForSEO v3 APIs without writing boile
 
 ## How It Works: Two-Part Workflow
 
-1. **Configure & Export Visually ([Chrome Extension](./chrome-extension))**: Build and test DataForSEO v3 Live endpoints in a visual form interface, inspect responses via data tables or collapsible tree views, export/copy datasets as CSV/JSON, and save verified JSON preset packs.
-2. **Execute Safely via AI ([MCP Server](./mcp))**: Import or paste JSON preset packs from the extension into `seo360-mcp`—or explicitly provide an exact DataForSEO v3 endpoint and concrete parameters—across your AI clients (Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline). AI agents never guess endpoints or fabricate parameters—every paid API call executes only after explicit confirmation with real-time USD spend and account balance tracking.
+1. **Configure & Export Visually ([Chrome Extension](./chrome-extension))**: Build and test DataForSEO v3 endpoints in a visual form interface, inspect responses via data tables or collapsible tree views, export/copy datasets as CSV/JSON, and save verified SEO360 JSON preset packs.
+2. **Execute Safely via AI ([MCP Server](./mcp))**: Import or paste SEO360 JSON preset packs from the extension into `seo360-mcp`—or explicitly provide an exact DataForSEO v3 endpoint and concrete parameters—across your AI clients (Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline). AI agents never guess endpoints or fabricate parameters—every paid API call executes only after explicit confirmation with real-time USD spend and account balance tracking.
 
 ---
 
@@ -36,17 +36,16 @@ For full tool reference and workflow examples, see [`mcp/README.md`](./mcp/READM
 
 ## Repository Structure
 
-- [`/chrome-extension`](./chrome-extension) — **SEO360 Chrome Extension**: Interactive visual console for DataForSEO v3 APIs featuring dynamic parameter builders, data table & expandable tree inspectors, 1-click CSV/JSON export & copy, code snippet generation, and preset management. See [`chrome-extension/README.md`](./chrome-extension/README.md) for installation and full guide.
-- [`/mcp`](./mcp) — **SEO360 MCP Server** (`seo360-mcp`): Local Model Context Protocol server enabling AI agents to run verified DataForSEO preset packs—or user-specified exact v3 endpoints and parameters—with zero parameter hallucinations and strict spend protection. See [`mcp/README.md`](./mcp/README.md) for setup and documentation.
-- [`/dataforseo`](./dataforseo) — **Endpoint & Schema Definitions**: Data-driven endpoint and parameter configurations powering the toolkit.
+- [`/chrome-extension`](./chrome-extension) — **SEO360 Chrome Extension**: Interactive visual console for DataForSEO v3 APIs featuring dynamic parameter builders, data table & expandable tree inspectors, 1-click CSV/JSON export & copy, optional code snippet export, and preset management. See [`chrome-extension/README.md`](./chrome-extension/README.md) for installation and full guide.
+- [`/mcp`](./mcp) — **SEO360 MCP Server** (`seo360-mcp`): Local Model Context Protocol server enabling AI agents to run verified SEO360 preset packs—or user-specified exact v3 endpoints and parameters—with zero parameter hallucinations and strict spend protection. See [`mcp/README.md`](./mcp/README.md) for setup and documentation.
 - [`index.html`](./index.html) — **Project Landing Page**: Web overview and quick links.
 
 ---
 
 ## Why Use SEO360?
 
-- **Visual Playground & 1-Click Data Export**: Configure complex API requests through visual forms or an indented JSON editor, inspect nested payloads in data tables or tree views, and download or copy structured records as clean CSV or JSON.
-- **Zero-Hallucination MCP Execution**: Unlike generic MCP servers that guess API paths and waste credits, `seo360-mcp` only runs imported extension presets or explicitly supplied DataForSEO v3 endpoints and parameters, requiring explicit confirmation before spending credits.
+- **Visual Playground & 1-Click Data Export**: Configure API requests through visual forms (with an indented JSON editor for complex nested parameters), inspect raw payloads in data tables or collapsible tree views, and download or copy structured records as clean CSV or JSON.
+- **Zero-Hallucination MCP Execution**: Unlike generic MCP servers that guess API paths and waste credits, `seo360-mcp` only runs imported SEO360 presets or explicitly supplied DataForSEO v3 endpoints and parameters, requiring explicit confirmation before spending credits.
 - **Pay Wholesale Per Request**: Connect directly to DataForSEO at raw pay-as-you-go rates (fractions of a cent per query) instead of paying expensive monthly SaaS markups.
 - **Bring Your Own Key (BYOK) & Local-First Privacy**: Your API credentials and request data remain strictly on your local machine—requests go straight to official DataForSEO v3 endpoints with zero middleman servers.
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SEO360 — Free Visual DataForSEO API Tester & MCP Server</title>
-  <meta name="description" content="Free visual DataForSEO API tester extension & zero-hallucination MCP server. Debug endpoints in Chrome, export presets or pass exact v3 endpoints, and track real-time spend with explicit confirmation.">
+  <meta name="description" content="Free visual DataForSEO API tester extension & zero-hallucination MCP server. Debug endpoints in Chrome, export SEO360 JSON presets or pass exact v3 endpoints, and track real-time spend with explicit confirmation.">
   <meta name="google-site-verification" content="hhfNWwv3vHN8Wuo2nIa4goAz-KsXEpvYdK_1b4RcwQA" />
 
   <!-- Native SVG Favicon -->
@@ -606,7 +606,7 @@
     </h1>
 
     <p>
-      Stop writing curl scripts or fighting AI hallucinations. Test DataForSEO endpoints visually in Chrome, turn raw responses into clean data, or run exact v3 requests in MCP via exported JSON presets or explicit parameters—with spend confirmation on every call.
+      Stop writing curl scripts or fighting AI hallucinations. Test DataForSEO endpoints visually in Chrome, turn raw responses into visual data, or automate requests in MCP by importing SEO360 JSON presets or telling the AI your exact endpoints and parameters—with spend confirmation on every call.
     </p>
   </div>
 
@@ -623,7 +623,7 @@
             </a>
             <span class="badge-status flagship">Chrome Extension</span>
           </h3>
-          <p>Visual testing workbench for DataForSEO. Configure live Google SERP, search volume, and competitor keyword endpoints visually, and import or export reusable JSON preset packs. Once the raw SEO JSON response arrives, inspect it as a collapsible tree, copy the data, or export the results directly to CSV.</p>
+          <p>Visual testing workbench for DataForSEO. Visually test all DataForSEO v3 endpoints and export them as reusable SEO360 JSON preset packs—or import existing ones. Once the raw DataForSEO JSON response arrives, inspect it in data tables or a collapsible tree, copy the data, or export results to CSV/JSON.</p>
         </div>
       </div>
       <div class="tool-actions">
@@ -664,10 +664,10 @@
         </div>
       </div>
       <p class="mcp-desc">
-        Zero-hallucination &amp; spend-protected DataForSEO MCP client for Claude Desktop, Cursor, Cherry Studio, Windsurf, and Cline. Import or paste JSON preset packs from the SEO360 extension—or explicitly provide an exact DataForSEO v3 endpoint and concrete parameters—so AI cannot fabricate API paths or guess parameters. Every paid call requires explicit confirmation with real-time USD cost and account balance tracking.
+        Zero-hallucination & spend-protected DataForSEO MCP server for Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline, and other MCP clients. Import or paste SEO360 JSON presets exported from the extension—or specify exact DataForSEO v3 endpoints and parameters yourself—so AI cannot fabricate API paths or guess parameters. Every paid call requires explicit confirmation with real-time USD cost and account balance tracking.
       </p>
       <div class="mcp-highlights">
-        <span class="mcp-pill">Preset Packs or Exact v3 Endpoint</span>
+        <span class="mcp-pill">SEO360 Presets or Exact v3 Endpoint</span>
         <span class="mcp-pill">Explicit Execution Confirmation</span>
         <span class="mcp-pill">Real-Time USD Cost &amp; Balance</span>
       </div>
@@ -719,7 +719,7 @@
         <h3>Need a DataForSEO API Key?</h3>
         <p>Sign up directly with DataForSEO to get your API login credentials and free $1 testing credit.</p>
       </div>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary dataforseo-ref-link" id="btn-dataforseo-cta">
+      <a href="https://try.dataforseo.com/seo360" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="btn-dataforseo-cta">
         Get DataForSEO API Key ↗
       </a>
     </div>
@@ -745,7 +745,7 @@
 
       <div class="principle-card">
         <h4>Controlled AI Execution</h4>
-        <p>Export reusable JSON presets from Chrome into SEO360 MCP—or pass exact DataForSEO v3 endpoints and parameters directly—so AI only edits values and asks confirmation before spending credits.</p>
+        <p>Export reusable SEO360 JSON presets from Chrome into SEO360 MCP—or pass exact DataForSEO v3 endpoints and parameters directly—so AI only edits values and asks confirmation before spending credits.</p>
       </div>
     </div>
   </div>
@@ -768,83 +768,11 @@
 </footer>
 
 <script>
-  function initDynamicYear() {
+  document.addEventListener('DOMContentLoaded', () => {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
       yearEl.textContent = new Date().getFullYear();
     }
-  }
-
-  let cachedAffiliateUrl = '';
-
-  async function initDataForSeoBaseConfig() {
-    const BASE_JSON_URL = `./dataforseo/base.json?_t=${Date.now()}`;
-    try {
-      const res = await fetch(BASE_JSON_URL, {
-        cache: 'no-cache',
-        headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' }
-      });
-      if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-      const data = await res.json();
-
-      cachedAffiliateUrl = data.affiliate_url || data.affiliate_link || '';
-      if (cachedAffiliateUrl) {
-        const links = document.querySelectorAll('.dataforseo-ref-link');
-        links.forEach(link => {
-          link.href = cachedAffiliateUrl;
-        });
-      }
-
-      if (Array.isArray(data.community_links) && data.community_links.length > 0) {
-        const footerLinks = document.querySelector('.footer-links');
-        if (footerLinks) {
-          const fragment = document.createDocumentFragment();
-          data.community_links.forEach(item => {
-            const a = document.createElement('a');
-            a.href = item.url;
-            a.textContent = item.name;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            fragment.appendChild(a);
-          });
-          const githubLink = footerLinks.querySelector('a[href*="github.com"]');
-          if (githubLink && githubLink.nextSibling) {
-            footerLinks.insertBefore(fragment, githubLink.nextSibling);
-          } else {
-            footerLinks.appendChild(fragment);
-          }
-        }
-      }
-    } catch (err) {
-      console.error('[SEO360] Failed to load base.json:', err);
-    }
-  }
-
-  document.addEventListener('click', (e) => {
-    const target = e.target.closest('.dataforseo-ref-link');
-    if (target) {
-      const currentHref = target.getAttribute('href');
-      if (!cachedAffiliateUrl || currentHref === '#' || currentHref === '') {
-        e.preventDefault();
-        fetch(`./dataforseo/base.json?_t=${Date.now()}`)
-                .then(res => res.json())
-                .then(data => {
-                  const url = data.affiliate_url || data.affiliate_link || '';
-                  if (url) {
-                    target.href = url;
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                  }
-                })
-                .catch(err => {
-                  console.error('Failed to open affiliate link dynamically:', err);
-                });
-      }
-    }
-  });
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initDynamicYear();
-    initDataForSeoBaseConfig();
   });
 </script>
 
