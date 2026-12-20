@@ -552,6 +552,35 @@
       line-height: 1.5;
     }
 
+    .mcp-directories {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .mcp-directories-label {
+      color: #64748b;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .mcp-dir-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.25);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mcp-dir-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
     @media (max-width: 768px) {
       .hero { padding-top: 105px; }
       .nav-links a.nav-item { display: none; }
@@ -683,6 +712,13 @@
     }
   }
 }</code></pre>
+      <div class="mcp-directories">
+        <span class="mcp-directories-label">Listed on:</span>
+        <a href="https://glama.ai/mcp/servers/aqrlouhanjoauhan/seo360" target="_blank" rel="noopener noreferrer" class="mcp-dir-link">Glama ↗</a>
+        <a href="https://registry.modelcontextprotocol.io/?q=seo360-mcp" target="_blank" rel="noopener noreferrer" class="mcp-dir-link" title="io.github.aqrlouhanjoauhan/seo360-mcp">Official MCP Registry ↗</a>
+        <a href="https://github.com/mcp/aqrlouhanjoauhan/seo360-mcp" target="_blank" rel="noopener noreferrer" class="mcp-dir-link">GitHub MCP Registry ↗</a>
+        <a href="https://lobehub.com/mcp/aqrlouhanjoauhan-seo360" target="_blank" rel="noopener noreferrer" class="mcp-dir-link">LobeHub MCP ↗</a>
+      </div>
     </div>
   </div>
 
