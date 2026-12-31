@@ -1,11 +1,15 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
+const require = createRequire(import.meta.url);
+const pkg = require("./package.json");
+
 const server = new McpServer({
-    name: "seo360-mcp",
-    version: "1.0.14",
+    name: pkg.name,
+    version: pkg.version,
 });
 
 const EXTENSION_STORE_URL = "https://chromewebstore.google.com/detail/seo360-dataforseo-free-no/mpphhakiifalmlkphalklimjfkhkpbmp";
