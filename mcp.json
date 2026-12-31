@@ -3,7 +3,7 @@
   "description": "Zero-hallucination, spend-protected DataForSEO MCP server. Pair with the free SEO360 Chrome Extension to visually test APIs and export JSON presets with zero code.",
   "homepage": "https://seo360.pages.dev",
   "mcpServers": {
-    "seo360-mcp": {
+    "seo360": {
       "command": "npx",
       "args": [
         "-y",
