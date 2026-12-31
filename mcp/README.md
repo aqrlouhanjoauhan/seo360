@@ -31,7 +31,7 @@ Add the following configuration to your MCP client (such as Claude Desktop, Curs
 ```json
 {
   "mcpServers": {
-    "seo360-mcp": {
+    "seo360": {
       "command": "npx",
       "args": ["-y", "seo360-mcp"],
       "env": {

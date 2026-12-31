@@ -18,7 +18,7 @@ Add `seo360-mcp` to Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline, or a
 ```json
 {
   "mcpServers": {
-    "seo360-mcp": {
+    "seo360": {
       "command": "npx",
       "args": ["-y", "seo360-mcp"],
       "env": {
