@@ -5,7 +5,7 @@
 (function (global) {
   'use strict';
 
-  let currentLang = 'mcp';
+  let currentLang = 'nodejs';
   let includeCredentials = false;
 
   function setLanguage(lang) {
