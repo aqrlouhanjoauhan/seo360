@@ -12,10 +12,12 @@
 
   <style>
     :root {
-      --bg: #090a0f;
-      --card-bg: rgba(255, 255, 255, 0.03);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --card-border-hover: rgba(16, 185, 129, 0.35);
+      --bg: #07080c;
+      --surface: #0e1017;
+      --card-bg: linear-gradient(180deg, rgba(22, 26, 38, 0.85) 0%, rgba(12, 14, 21, 0.92) 100%);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --card-border-hover: rgba(16, 185, 129, 0.45);
+      --card-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       --accent: #10b981;
       --accent-blue: #38bdf8;
       --text-main: #f8fafc;
@@ -30,6 +32,11 @@
 
     body {
       background-color: var(--bg);
+      background-image:
+              linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-position: center top;
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
@@ -38,12 +45,12 @@
 
     .glow-overlay {
       position: fixed;
-      top: -200px;
+      top: -220px;
       left: 50%;
       transform: translateX(-50%);
-      width: 800px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(9, 10, 15, 0) 70%);
+      width: 960px;
+      height: 620px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(56, 189, 248, 0.05) 35%, rgba(7, 8, 12, 0) 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -63,10 +70,11 @@
       left: 0;
       right: 0;
       height: 64px;
-      background: rgba(9, 10, 15, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--card-border);
+      background: rgba(7, 8, 12, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       z-index: 100;
     }
 
@@ -81,7 +89,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.1rem;
       letter-spacing: -0.02em;
       color: var(--text-main);
@@ -92,8 +100,9 @@
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.06) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -116,6 +125,7 @@
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.88rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
@@ -128,7 +138,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 18px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 600;
@@ -139,30 +149,35 @@
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #000;
-      border: none;
+      background: linear-gradient(180deg, #16c78d 0%, #0ea572 100%);
+      color: #03150e;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .btn-primary:hover {
-      background: #059669;
+      background: linear-gradient(180deg, #1fd498 0%, #0b9668 100%);
       transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
       color: var(--text-main);
-      border: 1px solid var(--card-border);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
     }
 
     /* Hero */
     .hero {
-      padding-top: 130px;
-      padding-bottom: 24px;
+      padding-top: 132px;
+      padding-bottom: 28px;
       text-align: center;
     }
 
@@ -171,11 +186,12 @@
       align-items: center;
       gap: 8px;
       padding: 6px 16px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 16px rgba(0, 0, 0, 0.4);
       border-radius: 100px;
       font-size: 0.8rem;
-      color: var(--accent);
+      color: #34d399;
       margin-bottom: 20px;
       font-family: ui-monospace, SFMono-Regular, monospace;
     }
@@ -185,14 +201,16 @@
       height: 6px;
       border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      font-size: clamp(2.2rem, 4.5vw, 3.25rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.25;
+      line-height: 1.22;
       margin-bottom: 18px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
     }
 
     .hero h1 span {
@@ -211,29 +229,31 @@
 
     /* Flagship Extension Showcase */
     .tools-section {
-      padding-bottom: 60px;
+      padding-bottom: 48px;
     }
 
     .tool-item {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 24px 28px;
+      padding: 26px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .tool-item:hover {
       border-color: var(--card-border-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(16, 185, 129, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .tool-item.featured {
-      border-color: rgba(16, 185, 129, 0.35);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border-color: rgba(16, 185, 129, 0.42);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 18, 28, 0.95) 100%);
     }
 
     .tool-icon-img {
@@ -242,8 +262,9 @@
       border-radius: 12px;
       object-fit: cover;
       flex-shrink: 0;
-      border: 1px solid var(--card-border);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
       display: block;
     }
 
@@ -277,18 +298,19 @@
     .badge-status {
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 4px;
       font-family: ui-monospace, monospace;
-      background: rgba(16, 185, 129, 0.15);
-      color: #10b981;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      letter-spacing: 0.02em;
     }
 
     .badge-status.flagship {
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.14);
       color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
     }
 
     .tool-info p {
@@ -304,17 +326,86 @@
       flex-shrink: 0;
     }
 
+    /* Preset Packs Section */
+    .preset-section {
+      padding: 52px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .preset-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 26px 28px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    .preset-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .preset-feature-item {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .preset-feature-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .preset-feature-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .code-panel .mcp-code {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
     /* Compact MCP Section */
     .mcp-section {
-      padding: 56px 0;
-      border-top: 1px solid var(--card-border);
+      padding: 52px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .mcp-box {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 24px 28px;
+      padding: 26px 28px;
+      box-shadow: var(--card-shadow);
     }
 
     .mcp-header {
@@ -373,30 +464,31 @@
 
     .mcp-pill {
       font-size: 0.78rem;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
+      color: #e2e8f0;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 6px;
       padding: 4px 10px;
       font-family: ui-monospace, SFMono-Regular, monospace;
     }
 
     .mcp-code {
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--card-border);
+      background: #050609;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 15px 16px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
       color: #cbd5e1;
       overflow-x: auto;
       line-height: 1.55;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
     /* Authority Section */
     .authority-section {
       padding: 56px 0;
-      border-top: 1px solid var(--card-border);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .section-title {
@@ -433,6 +525,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--card-shadow);
     }
 
     .authority-card .icon-tag {
@@ -454,8 +547,8 @@
     }
 
     .authority-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(56, 189, 248, 0.08) 100%);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.9) 55%, rgba(56, 189, 248, 0.12) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.32);
       border-radius: 12px;
       padding: 24px 30px;
       display: flex;
@@ -463,6 +556,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
+      box-shadow: var(--card-shadow);
     }
 
     .authority-banner-text h3 {
@@ -480,7 +574,7 @@
     /* Core Principles Section */
     .principles-section {
       padding: 48px 0;
-      border-top: 1px solid var(--card-border);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .grid-3 {
@@ -494,6 +588,7 @@
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 22px;
+      box-shadow: var(--card-shadow);
     }
 
     .principle-card h4 {
@@ -511,11 +606,12 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--card-border);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding: 40px 0 50px;
       margin-top: 40px;
       font-size: 0.85rem;
       color: var(--text-muted);
+      background: rgba(5, 6, 9, 0.65);
     }
 
     .footer-inner {
@@ -587,6 +683,7 @@
       .tool-item { flex-direction: column; align-items: flex-start; }
       .tool-actions { width: 100%; }
       .tool-actions .btn { width: 100%; text-align: center; }
+      .preset-grid { grid-template-columns: 1fr; }
       .mcp-actions { width: 100%; }
       .mcp-actions .btn { flex: 1; }
       .authority-banner { flex-direction: column; align-items: flex-start; }
@@ -614,6 +711,7 @@
     </a>
     <div class="nav-links">
       <a href="#extension" class="nav-item">Extension</a>
+      <a href="#presets" class="nav-item">Presets</a>
       <a href="#mcp" class="nav-item">MCP</a>
       <a href="#why-raw-data" class="nav-item">Why DataForSEO?</a>
       <a href="#how-it-works" class="nav-item">How It Works</a>
@@ -671,6 +769,60 @@
     </div>
   </div>
 
+  <!-- SEO360 JSON Preset Packs Section -->
+  <div id="presets" class="container preset-section">
+    <div class="preset-box">
+      <div class="mcp-header">
+        <div class="mcp-title-wrap">
+          <h2>SEO360 JSON Preset Packs</h2>
+          <span class="badge-status flagship">Reusable Schema</span>
+        </div>
+      </div>
+      <div class="preset-grid">
+        <div>
+          <p class="mcp-desc">
+            A lightweight, human-readable JSON format exported from the Chrome extension and imported directly into <code>seo360-mcp</code>. Save verified DataForSEO v3 requests as reusable preset packs so you and your AI stay aligned on exact endpoints and parameter structures.
+          </p>
+          <div class="preset-features">
+            <div class="preset-feature-item">
+              <strong>Explicit Endpoint &amp; Ordered Parameters</strong>
+              <span>Each preset object contains <code>api</code>, <code>note</code>, and a <code>payload</code> array of ordered <code>[key, value]</code> pairs to keep parameter sequence consistent whenever you run or share a request.</span>
+            </div>
+            <div class="preset-feature-item">
+              <strong>Build Once in Chrome, Reuse in MCP</strong>
+              <span>Debug parameters visually in the extension, export the JSON file, then import it into MCP. With the endpoint and fields locked in, the AI only needs to update parameter values before asking confirmation to execute.</span>
+            </div>
+            <div class="preset-feature-item">
+              <strong>Single or Multi-Endpoint Preset Packs</strong>
+              <span>Store a single query or bundle multiple independent endpoint objects in one JSON array for repeatable, shareable SEO request sets.</span>
+            </div>
+          </div>
+        </div>
+        <div class="code-panel">
+          <div class="code-header">
+            <span>test_keyword_deep_analysis.json</span>
+            <span>Example Preset</span>
+          </div>
+          <pre class="mcp-code"><code>[
+  {
+    "api": "serp/google/organic/live/advanced",
+    "note": "Test keyword (deep analysis)",
+    "payload": [
+      ["keyword", "seo360"],
+      ["location_code", 2840],
+      ["language_code", "en"],
+      ["device", "desktop"],
+      ["os", "windows"],
+      ["depth", 10],
+      ["target", ""]
+    ]
+  }
+]</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Compact MCP Section -->
   <div id="mcp" class="container mcp-section">
     <div class="mcp-box">
@@ -693,7 +845,7 @@
         </div>
       </div>
       <p class="mcp-desc">
-        Zero-hallucination & spend-protected DataForSEO MCP server for Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline, and other MCP clients. Import or paste SEO360 JSON presets exported from the extension—or specify exact DataForSEO v3 endpoints and parameters yourself—so AI cannot fabricate API paths or guess parameters. Every paid call requires explicit confirmation with real-time USD cost and account balance tracking.
+        Zero-hallucination &amp; spend-protected DataForSEO MCP server for Claude Desktop, Cursor, Cherry Studio, Windsurf, Cline, and other MCP clients. Import or paste SEO360 JSON presets exported from the extension—or specify exact DataForSEO v3 endpoints and parameters yourself—so AI cannot fabricate API paths or guess parameters. Every paid call requires explicit confirmation with real-time USD cost and account balance tracking.
       </p>
       <div class="mcp-highlights">
         <span class="mcp-pill">SEO360 Presets or Exact v3 Endpoint</span>
